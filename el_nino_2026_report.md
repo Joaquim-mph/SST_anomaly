@@ -1,6 +1,63 @@
 # Is 2026 the Strongest El Niño in Decades? A Check Against NOAA Data
 
-## Update: observations through 18 November 2026
+## Observations through 13 December 2026
+
+The 14 December refresh brings the local Coral Reef Watch (CRW) dataset to **712 consecutive days** of NetCDF data and browse images, from 1 January 2025 through 13 December 2026. NCEI supplied the new files through 12 December and the NOAA STAR mirror supplied 13 December. The eight CPC and PMEL index files are preserved in `data/raw/20261214/` with source URLs and SHA-256 checksums in `MANIFEST.json`. The November and October snapshots are also available locally.
+
+| Measure | Latest period | Anomaly (°C) |
+|---|---|---:|
+| CRW Niño 3.4, daily | 13 Dec 2026 | +3.47 |
+| CRW Niño 3, daily | 13 Dec 2026 | +4.82 |
+| CRW Niño 1+2, daily | 13 Dec 2026 | +6.24 |
+| CRW Niño 3.4, monthly mean | November 2026, complete | +3.40 |
+| CRW Niño 3.4, month-to-date mean | 1–13 December 2026, partial | +3.47 |
+| CPC OISST Niño 3.4, monthly | November 2026 | +3.20 |
+| CPC OISST Niño 3.4, weekly | Week centred 9 Dec 2026 | +3.60 |
+| CPC ONI | September–November 2026 | +2.73 |
+| CPC RONI | September–November 2026 | +2.15 |
+
+The September–November ONI is the highest in the NOAA series since 1950, surpassing the previous record of +2.59 °C in November 2015–January 2016. RONI ranks second for September–November, behind 1997 (+2.22 °C). [CPC ONI](https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt), [CPC RONI](https://www.cpc.ncep.noaa.gov/data/indices/RONI.ascii.txt).
+
+The 9 December CPC weekly Niño 3.4 anomaly is the highest in the downloaded weekly series. October (+3.25 °C) still holds the record in CPC's completed monthly series. In the local CRW series, daily Niño 3.4 reached +3.52 °C on 6 December and eased to +3.47 °C on 13 December. [CPC monthly OISST](https://www.cpc.ncep.noaa.gov/data/indices/sstoi.indices), [CPC weekly OISST](https://www.cpc.ncep.noaa.gov/data/indices/wksst9120.for), [NOAA CRW NCEI](https://www.ncei.noaa.gov/data/oceans/crw/5km/v3.1/nc/v1.0/daily/ssta/), [NOAA CRW STAR mirror](https://www.star.nesdis.noaa.gov/pub/socd/mecb/crw/data/5km/v3.1_op/nc/v1.0/daily/ssta/).
+
+The forecast uses its original October initialization.
+
+### Peak maps across five El Niños
+
+![Five El Niño peaks on the same Pacific temperature scale, plus a map of the 2026–27 minus 2015–16 difference](el_nino_peak_comparison.png)
+
+[Ver la figura en español](el_nino_peak_comparison_es.png).
+[Ver el ranking para celular](el_nino_peak_ranking_es.png).
+
+Each panel averages the three complete months with the highest CPC OISST Niño 3.4 index for that event. Colors show departures from the local 1991–2020 monthly normals. September–November 2026 averaged **+3.19 °C** in the dashed Niño 3.4 box, about **0.6 °C warmer** than the 2015–16 peak. The difference averaged **about +2.0 °C** farther east, across 5°S–5°N and 120°W–80°W. [NOAA PSL gridded OISST](https://psl.noaa.gov/thredds/catalog/Datasets/noaa.oisst.v2.highres/catalog.html), [CPC monthly Niño indices](https://www.cpc.ncep.noaa.gov/data/indices/sstoi.indices).
+
+NOAA's relative index (RONI) accounts for warming across the tropics. It reached +2.15 °C in September–November 2026 and +2.40 °C at the 1982–83 peak. [NOAA RONI method](https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/), [CPC RONI data](https://www.cpc.ncep.noaa.gov/data/indices/RONI.ascii.txt).
+
+### Moving the rectangle east
+
+[Ver los tres recuadros en el mapa de 2026](el_nino_region_comparison_es.png).
+
+For September–November 2026, shifting the 50° × 10° Niño 3.4 box east in one-degree steps raised the area-weighted mean from **+3.19 °C** to **+4.40 °C**. The warmest position tested ran from 132°W to 82°W, still between 5°S and 5°N. The smaller coastal Niño 1+2 region averaged **+5.27 °C**.
+
+The table uses the same three boxes for every event and retains the Niño 3.4 peak dates from the maps above. Values are area-weighted sea surface temperature anomalies in °C.
+
+| Event | Niño 3.4 | Eastward box | Niño 1+2 |
+|---|---:|---:|---:|
+| 2026–27 so far | +3.19 | +4.40 | +5.27 |
+| 2015–16 | +2.61 | +2.54 | +1.84 |
+| 1997–98 | +2.16 | +3.19 | +3.48 |
+| 1982–83 | +2.14 | +2.60 | +2.32 |
+| 2023–24 | +1.91 | +2.03 | +1.48 |
+
+### Ranking by the Niño 1+2 peak
+
+[Ver el ranking de Niño 1+2 para celular](el_nino_peak_ranking_nino12_es.png).
+
+This ranking recalculates each event’s warmest three-month mean within Niño 1+2 from the gridded OISST data. The search runs from January of the event’s starting year through the following August to capture late coastal warming such as in 1983. The current event leads the five shown at **+5.27 °C** in September–November 2026, followed by **+3.83 °C** in May–July 1983 and **+3.68 °C** in October–December 1997. [NOAA PSL gridded OISST](https://psl.noaa.gov/thredds/catalog/Datasets/noaa.oisst.v2.highres/catalog.html), [1982–83 observations off Ecuador](https://agupubs.onlinelibrary.wiley.com/doi/10.1029/JC092iC13p14309).
+
+---
+
+## Archived update: observations through 18 November 2026
 
 Refreshed on 19 November local time (20 November UTC). The local CRW dataset now contains **687 consecutive daily files**, from 1 January 2025 through 18 November 2026, for both NetCDF data and browse images. NCEI supplied data through 13 November and the NOAA STAR mirror supplied 14–18 November; neither source supplied 19 November at refresh time. The CSV summaries, plot and timelapse have been regenerated.
 
@@ -30,7 +87,7 @@ The forecast outputs still describe the original October initialization. The obs
 
 ## Archived assessment: 20 October 2026
 
-The original assessment below is retained with its original observation cutoff. Statements about continued growth and the event's future peak reflect that earlier snapshot; use the November update above for current observations.
+The assessment below reflects the observations available on 20 October 2026. The December update above gives the latest observations.
 
 *Data through 20 October 2026*
 

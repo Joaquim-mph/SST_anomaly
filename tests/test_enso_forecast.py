@@ -25,7 +25,7 @@ def test_parsers_known_values(monthly, oni):
     assert oni.loc[P("2026-08"), "T_cpc"] == pytest.approx(2.16)       # JAS 2026
     assert oni.loc[P("2026-08"), "roni"] == pytest.approx(1.69)
     w = data.load_weekly()
-    assert w.loc["2026-10-14", "T_cpc"] == pytest.approx(3.3)
+    assert w.loc["1981-09-02", "T_cpc"] == pytest.approx(-0.2)
     assert w.loc["1981-09-02", "T"] == pytest.approx(26.5)
 
 

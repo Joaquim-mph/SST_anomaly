@@ -18,13 +18,12 @@ The output video is saved as `ssta_anomaly_2025_2026.mp4`.
 
 ## Latest data refresh
 
-Refreshed on **19 November 2026** (20 November UTC):
+Refreshed on **14 December 2026**.
 
-- Daily SSTA images and NetCDF data: **1 January 2025–18 November 2026**, 687 days with no gaps. Added 29 days since the previous refresh.
-- NCEI supplied data through 13 November; the NOAA STAR mirror supplied 14–18 November. Data for 19 November was not available from either source at refresh time.
-- ENSO index snapshot: `data/raw/20261120/`, with `data/raw/latest` pointing to it. All eight files passed manifest size, SHA-256 and parser checks. Monthly OISST, wind and warm water volume data extend through October; weekly OISST through 11 November; ONI/RONI through August–October.
-- Daily/monthly CSVs, `ssta_analysis.png` and the 687-frame timelapse were regenerated locally. Downloads and generated outputs remain excluded from Git.
-- The latest observations are summarized in [the El Niño report](el_nino_2026_report.md). Forecast outputs retain their original October initialization; refreshing inputs alone does not produce a November forecast.
+- Added 25 days of daily SSTA images and NetCDF data. Both datasets cover **1 January 2025–13 December 2026**, with 712 consecutive dates. NCEI supplied the new files through 12 December and the NOAA STAR mirror supplied 13 December.
+- `data/raw/latest` points to `data/raw/20261214/`. All eight files passed size, SHA-256 and parser checks. Monthly OISST and trade winds extend through November, weekly OISST through 9 December, and ONI and RONI through September–November. The latest warm water volume data cover October.
+- Regenerated the daily and monthly CSVs, `ssta_analysis.png` and the 712-frame timelapse locally. Git ignores downloads and generated outputs.
+- The latest observations are summarized in [the El Niño report](el_nino_2026_report.md). The forecast uses its original October initialization.
 
 To refresh the quantitative data and ENSO snapshot as well as the images:
 
@@ -39,6 +38,30 @@ If recent days are missing from NCEI, rerun the downloaders against the STAR mir
 ```bash
 BASE_URL=https://www.star.nesdis.noaa.gov/pub/socd/mecb/crw/data/5km/v3.1_op/image_browse/daily/ssta/png bash download_ssta.sh
 BASE_URL=https://www.star.nesdis.noaa.gov/pub/socd/mecb/crw/data/5km/v3.1_op/nc/v1.0/daily/ssta bash download_ssta_nc.sh
+```
+
+## Compare El Niño peaks
+
+The [peak comparison](el_nino_2026_report.md#peak-maps-across-five-el-niños) maps four historical events and the 2026–27 peak so far on one NOAA OISST scale. Regenerate the figure from the latest downloaded ENSO index snapshot with the comparison script.
+
+```bash
+.venv/bin/python compare_el_nino_peaks.py
+```
+
+Pass `--snapshot 20261214` to reproduce the December edition or `--lang es` to generate the [Spanish figure](el_nino_peak_comparison_es.png). The script caches the NOAA PSL gridded inputs under `data/oisst_peak_comparison/`.
+
+Generate the [Spanish ranking for phones](el_nino_peak_ranking_es.png) with one map per row, ordered by the Niño 3.4 anomaly.
+
+```bash
+.venv/bin/python compare_el_nino_peaks.py --layout mobile --lang es
+```
+
+Use `--layout regions --lang es` to [compare three box placements](el_nino_region_comparison_es.png) for the current event.
+
+For the [Niño 1+2 ranking](el_nino_peak_ranking_nino12_es.png), the script selects each event’s warmest three-month period in the coastal region, using a search window from January of the starting year through the following August.
+
+```bash
+.venv/bin/python compare_el_nino_peaks.py --layout mobile --region 1+2 --lang es
 ```
 
 ## Scripts
